@@ -18,15 +18,14 @@ Adressen gelten für `Fouc.exe` mit 4242504 Bytes (GFWL- und Steam-Version sind 
 Skripte auf einem fertigen Projekt ausführen (ohne neue Analyse, dauert Sekunden statt ~30 min):
 
 ```
-$env:JAVA_HOME = "D:\CDesktopLink\Portable\Native\temurin-jdk-21.0.12.1+1\jdk-21.0.12.1+1"
-"" | & "D:\CDesktopLink\Portable\Native\ghidra-12.1.3\ghidra_12.1.3_PUBLIC\support\analyzeHeadless.bat" `
+& "D:\CDesktopLink\Unterlagen\AI Agent Tools\Start\Ghidra-Headless.cmd" `
    "reverse_engineering\ghidra_projects\fouc" fouc -process Fouc.exe -noanalysis `
    -scriptPath "reverse_engineering\ghidra_scripts" -postScript DecompAt.java out.c 004693f0 0049b1e0
 # vtables: -postScript DumpVtables.java out.c <Namensfilter> <max. Einträge>
 # Chloes MP-Plugin: Projekt "reverse_engineering\ghidra_projects\chloe_custommp" mp -process FlatOutUCCustomMP_gcp.asi
 ```
 
-Das `"" |` ist nötig, weil die Batch-Datei am Ende auf eine Taste wartet. Ghidra-Projekte nicht gleichzeitig aus zwei Prozessen öffnen.
+Der zentrale Starter setzt das passende Java nur für seinen Prozess. Ghidra-Projekte nicht gleichzeitig aus zwei Prozessen öffnen.
 Strukturen und viele Adressen stehen außerdem in Chloes öffentlicher Bibliothek `source/nya-common-fouc/types/*.h` (GameFlow, Player, ScoreManager, LUA …).
 
 ## Wichtige Strukturen und Adressen (Fouc.exe)
