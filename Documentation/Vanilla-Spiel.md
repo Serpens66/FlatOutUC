@@ -48,7 +48,8 @@ Mod-spezifisches steht in [Modpack.md](Modpack.md).
 - `levels.bed`: Tabelle `Levels[ID]` mit `Name`, `TrackType`, `StagePath` (wird auch für das DB-Mapping genutzt, Groß-/Kleinschreibung beachten).
 - `classes.bed`: Karriere (`ClassC/B/A`, `SubClasses`, `Cups`, `Events`). `arcadeclasses.bed`: Carnage-Modus. `singleracemenu.bed`: Single Race.
 - Auf Autos kann man per `db.FlatOut2.Cars:GetProperty("Car", idx)` zugreifen, mit `car.DataPath` und `car:GetFullPath()`.
-- Komplett entpackte Vanilla-Daten zum Nachschlagen: `alte portraits/data FOUC/`.
+- `alte portraits/data FOUC/` enthält die lokalen Originalskripte, Sprachdateien, Datenbank und 27 Dateien mit abweichendem oder fehlendem Gegenstück in den Steam-Basisarchiven. Die übrigen entpackten Kopien waren bytegleich mit Einträgen in `data.bfs` oder `streamed.bfs` des Steam-Branches `public`.
+- Für weitere Vanilla-Dateien die Archive im Steam-Spielordner mit `dotnet run tools/BfsTool/BfsTool.cs -- list <Archiv>` durchsuchen. Mit `dotnet run tools/BfsTool/BfsTool.cs -- extract <Archiv> <Zielordner> <Teilpfad>` nur die benötigten Einträge nach `.work/` entpacken. Für Steam-spezifische Überschreibungen zusätzlich `zoom_platform.bfs` berücksichtigen.
 
 ## Sounds
 

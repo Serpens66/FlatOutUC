@@ -7,9 +7,7 @@ Adressen gelten für `Fouc.exe` mit 4242504 Bytes (GFWL- und Steam-Version sind 
 
 | Pfad | Inhalt |
 |---|---|
-| `decompiled/Fouc.exe_all.c` | Ghidra-Decompile aller 7973 Funktionen von `Fouc.exe` (12 MB, Kopf je Funktion `//==== FUN_xxxxxxxx @ adresse`) |
 | `decompiled/Fouc.exe_stunt_classes.c` | vtables und Methoden aller Klassen mit "Stunt" im Namen (`ScoreManagerStunt`, `PlayerScoreStunt`, `NETWORK::ReplicatedStunt*`, Ergebnis-Menüs, Stunt-Kamera) |
-| `decompiled/FlatOutUCCustomMP_gcp.asi_all.c` | Decompile von Chloes MP-Plugin 1.83 (Quellcode nicht veröffentlicht) |
 | `decompiled/FlatOutUCCustomMP_gcp.asi_hooks.c`, `..._joingame.c` | einzelne Hook-Ziele bzw. `ChloeNet_JoinGame`/`OpenIPEntry` |
 | `ghidra_projects/fouc/` | Ghidra-Projekt `fouc` (Programm `Fouc.exe`, fertig analysiert, ~120 MB) |
 | `ghidra_projects/chloe_custommp/` | Ghidra-Projekt `mp` (Programm `FlatOutUCCustomMP_gcp.asi`) |
@@ -22,8 +20,17 @@ Skripte auf einem fertigen Projekt ausführen (ohne neue Analyse, dauert Sekunde
    "reverse_engineering\ghidra_projects\fouc" fouc -process Fouc.exe -noanalysis `
    -scriptPath "reverse_engineering\ghidra_scripts" -postScript DecompAt.java out.c 004693f0 0049b1e0
 # vtables: -postScript DumpVtables.java out.c <Namensfilter> <max. Einträge>
+# vollständiger temporärer Export bei Bedarf: -postScript DumpAll.java .work/Fouc.exe_all.c
 # Chloes MP-Plugin: Projekt "reverse_engineering\ghidra_projects\chloe_custommp" mp -process FlatOutUCCustomMP_gcp.asi
 ```
+
+Die früheren vollständigen Decompiles wurden bereinigt. Für einzelne Befunde genügt `DecompAt.java` mit der Funktionsadresse. `DumpAll.java` erzeugt bei Bedarf wieder einen vollständigen Export aus dem jeweiligen Projekt.
+Die referenzierten Binärdateien haben folgende SHA-256-Werte.
+
+| Binärdatei | SHA-256 |
+|---|---|
+| Steam `Fouc.exe` | `FAF3DFB0F6D408963A30B8059FEDE248BD63900F4E2AEEE7B54CEC6A9D9643E9` |
+| Original `FlatOutUCCustomMP_gcp.asi` 1.83 | `B0DD7F224768032681FFB1733A58E8CE6C751A0F7ABDCED49FE69D323F829AEA` |
 
 Der zentrale Starter setzt das passende Java nur für seinen Prozess. Ghidra-Projekte nicht gleichzeitig aus zwei Prozessen öffnen.
 Strukturen und viele Adressen stehen außerdem in Chloes öffentlicher Bibliothek `source/nya-common-fouc/types/*.h` (GameFlow, Player, ScoreManager, LUA …).
@@ -35,7 +42,7 @@ Strukturen und viele Adressen stehen außerdem in Chloes öffentlicher Bibliothe
 - `ScoreManager*` bei `0x846514`: `+0x8/+0xC` Vektor der PlayerScore-Einträge, `+0x34` aktuelle Runde (Stunts).
 - EndScene-Hookpunkt `0x677448` (vtable-Slot, wie `NyaFO2Hooks::PlaceD3DHooks`), Lua-Registrierung `0x46256C` (CALL lua_pushcfunction).
 - `GameFlow::InitializeAI` `0x4693F0` (siehe unten), Rennaufbau-Sprungtabelle `0x468D30` (siehe [Multiplayer-AI.md](Multiplayer-AI.md)).
-- Spieler anlegen: Ein Spieler bekommt beim Erstellen `nStartPosition = GameFlow+0x520` (Fouc.exe_all.c Zeilen um 64607/64627).
+- Spieler anlegen: Ein Spieler bekommt beim Erstellen `nStartPosition = GameFlow+0x520` (`FUN_00469950`).
 
 ## Stunts (Vanilla)
 
@@ -116,7 +123,7 @@ Ansatz auf dem Vanilla-Einzelspieler-Stunt (simulierte Gegner) statt auf dem Van
 
 ## Derby (ScoreManagerDerby)
 
-- Zeitlimit `ScoreManager+0x38` (ms, -1 = keins). `FUN_00490c10` und `FUN_00490b60` setzen es nur bei `PreRace.Mode` 5 auf `Laps * 60000`, sonst -1 bzw. bei Frag (`nDerbyType` 3) 300000. Geprüft wird es bei `Fouc.exe_all.c` ~90178 (Ereignisse nach Ablauf ignoriert) und ~90466 (Ende, `FUN_0048ef30`).
+- Zeitlimit `ScoreManager+0x38` (ms, -1 = keins). `FUN_00490c10` und `FUN_00490b60` setzen es nur bei `PreRace.Mode` 5 auf `Laps * 60000`, sonst -1 bzw. bei Frag (`nDerbyType` 3) 300000. `FUN_0048efc0` ignoriert Ereignisse nach Ablauf. `FUN_0048f860` prüft das Ende und ruft dabei `FUN_0048ef30` auf.
 - `ScoreManager+0x3C`: verbleibende Autos (nur bei `nDerbyType` 2 = Wrecking gepflegt). `nDerbyType` GameFlow+0x51C: 0 keiner, 1 LMS (Survivor), 2 Wrecking, 3 Frag.
 - Rennzeit: `PlayerHost.nRaceTime` (+0x2099C, ms; PlayerHost = GameFlow+0x2820 bzw. `0x715E68`).
 

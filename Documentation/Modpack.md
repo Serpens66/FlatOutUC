@@ -12,6 +12,15 @@ Quelle: https://gaycoderprincess.github.io/project/chloe-collection (Readme, Cha
 - Speichert Spielstände im Spielordner (`Savegame/`, `Profiles/`) und legt beim Spielen eigene Ghosts an.
 - Ältere Versionen (z. B. Stand März 2025) hatten zusätzlich `FlatOutUCChloeCars_gcp.asi` und `FlatOutUCChloeMaps_gcp.asi`, die es in 1.83 nicht mehr gibt.
 
+## Frühere Mod-Versionen
+
+Die früher lokal archivierten Fassungen 1.33 und 1.69 waren für Steam GFWL mit einer 4.242.504 Byte großen `Fouc.exe` vorgesehen. Beide ZIPs enthielten jeweils den vollständigen Mod-Ordner mit eigener Readme. Version 1.33 dokumentierte bereits FO1-, Retro-Demo- und Tough-Trucks-Strecken, FO2-Autos, Neville, die höhere Kamera, den FO2-Garagentest und eine vierte Carnage-Medaille. Die Readme zu 1.69 nennt zusätzlich Chloes Multiplayer ohne GFWL, neue Spielmodi, mehr als acht Lackierungen, bis zu 31 Gegner und Ultrawide-Unterstützung.
+
+| Historisches ZIP | Dateien | Bytes | SHA-256 |
+|---|---:|---:|---|
+| `FlatOutUCChloeCollection_1.33.zip` | 165 | 2124472414 | `8657424cefcacef9cc6e293ceb4f0ba96195d68857a9a3f751350971ca80e101` |
+| `FlatOutUCChloeCollection_1.69.zip` | 1014 | 3814023475 | `1351da7bd313abc65c1b735dccd935a0526c995b48191499978e0df4bcd1cf74` |
+
 ## Archive in 1.83
 
 Alle Archive sind 4096-Byte-ausgerichtet. Chloes Archive nutzen die Flags `00`/`01` (CRC 0), die von Ryan und Twobei `05`.
